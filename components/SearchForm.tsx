@@ -10,7 +10,7 @@ const contentTypes = [
 
 export function SearchForm({ query, type }: { query: string; type: string }) {
   return (
-    <form className="search-form" action="/search">
+    <form className="mt-7 grid max-w-3xl gap-3 sm:grid-cols-[minmax(0,1fr)_180px_auto]" action="/search">
       <label className="sr-only" htmlFor="q">Search research</label>
       <Input
         id="q"
@@ -21,7 +21,9 @@ export function SearchForm({ query, type }: { query: string; type: string }) {
         required
       />
       <Select name="type" defaultValue={type} aria-label="Content type" options={contentTypes} />
-      <button type="submit">Search</button>
+      <button type="submit" className="min-h-[50px] rounded-tile bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-pressed">
+        Search
+      </button>
     </form>
   );
 }

@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { CategoryLinks } from "@/components/CategoryLinks";
 import { ContentList } from "@/components/ContentList";
 import { Pagination } from "@/components/Pagination";
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 import { listContentCategories, listContentPage } from "@/lib/api/content";
 
 type Resource = "reports" | "blogs" | "press-releases";
@@ -39,23 +41,64 @@ export async function ListingPage({ resource, basePath, title, description, sear
   const hasFilters = Boolean(q || category || sort !== "newest");
   const preserved = { q: q || undefined, category: category || undefined, sort: sort !== "newest" ? sort : undefined };
 
-  return <main>
-    <div className="page-hero"><div className="shell"><h1>{title}</h1><p>{description}</p></div></div>
-    {categories.length > 0 && <section className="category-browser" aria-labelledby={`${resource}-categories`}><div className="shell">
-      <div className="category-browser-heading"><h2 id={`${resource}-categories`}>Filter by category</h2><span>{categories.length} available categories</span></div>
-      <CategoryLinks categories={categories} activeCategory={category} basePath={basePath} />
-    </div></section>}
-    <section className="section report-catalog"><div className="shell">
-      <form className="listing-filters" action={basePath}>
-        <div className="listing-search"><label htmlFor={`${resource}-q`}>Search this listing</label><input id={`${resource}-q`} name="q" defaultValue={q} placeholder={`Search ${title.toLowerCase()}`} /></div>
-        <div><label htmlFor={`${resource}-category`}>Category</label><select id={`${resource}-category`} name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item)=><option key={item.slug} value={item.slug}>{item.name} ({item.count})</option>)}</select></div>
-        <div><label htmlFor={`${resource}-sort`}>Sort by</label><select id={`${resource}-sort`} name="sort" defaultValue={sort}><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A to Z</option></select></div>
-        <button type="submit">Apply filters</button>
-        {hasFilters && <Link className="clear-filters" href={basePath}>Clear all</Link>}
-      </form>
-      <div className="catalog-summary" aria-live="polite"><strong>{result.total ? `${first.toLocaleString()}–${last.toLocaleString()} of ${result.total.toLocaleString()}` : "No matches"}</strong><span>{activeCategory ? activeCategory.name : q ? `Results for “${q}”` : "All published content"}</span></div>
-      <ContentList items={result.items} basePath={basePath} startIndex={(page - 1) * pageSize} />
-      <Pagination page={page} totalPages={totalPages} basePath={basePath} params={preserved} />
-    </div></section>
-  </main>;
+  return (
+    <main className="flex flex-col gap-5">
+      <section className="rounded-panel bg-white p-8 sm:p-11">
+        <h1 className="text-balance font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{description}</p>
+      </section>
+
+      {categories.length > 0 && (
+        <section className="rounded-panel bg-white p-8 sm:p-11" aria-labelledby={`${resource}-categories`}>
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 id={`${resource}-categories`} className="font-display text-lg font-semibold text-ink">Filter by category</h2>
+            <span className="text-sm text-muted">{categories.length} available categories</span>
+          </div>
+          <CategoryLinks categories={categories} activeCategory={category} basePath={basePath} />
+        </section>
+      )}
+
+      <section className="rounded-panel bg-white p-8 sm:p-11">
+        <form className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px_200px_auto]" action={basePath}>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-semibold text-muted" htmlFor={`${resource}-q`}>Search this listing</label>
+            <Input id={`${resource}-q`} name="q" defaultValue={q} placeholder={`Search ${title.toLowerCase()}`} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-muted">Category</span>
+            <Select
+              aria-label="Category"
+              name="category"
+              defaultValue={category}
+              options={[{ label: "All categories", value: "" }, ...categories.map((item) => ({ label: `${item.name} (${item.count})`, value: item.slug }))]}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-muted">Sort by</span>
+            <Select
+              aria-label="Sort by"
+              name="sort"
+              defaultValue={sort}
+              options={[
+                { label: "Newest first", value: "newest" },
+                { label: "Oldest first", value: "oldest" },
+                { label: "Title A to Z", value: "title" },
+              ]}
+            />
+          </div>
+          <div className="flex items-end gap-3">
+            <button type="submit" className="min-h-[50px] rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-pressed">Apply</button>
+            {hasFilters && <Link className="text-sm font-semibold text-primary" href={basePath}>Clear all</Link>}
+          </div>
+        </form>
+
+        <div className="mt-8 mb-4 flex items-baseline justify-between gap-4" aria-live="polite">
+          <strong className="font-display text-lg font-semibold text-ink">{result.total ? `${first.toLocaleString()}–${last.toLocaleString()} of ${result.total.toLocaleString()}` : "No matches"}</strong>
+          <span className="text-sm text-muted">{activeCategory ? activeCategory.name : q ? `Results for "${q}"` : "All published content"}</span>
+        </div>
+        <ContentList items={result.items} basePath={basePath} startIndex={(page - 1) * pageSize} />
+        <Pagination page={page} totalPages={totalPages} basePath={basePath} params={preserved} />
+      </section>
+    </main>
+  );
 }

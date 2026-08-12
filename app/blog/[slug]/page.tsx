@@ -8,11 +8,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!item) notFound();
 
   return (
-    <main>
-      <div className="page-hero"><div className="shell"><h1>{item.title}</h1><p>{item.excerpt}</p></div></div>
-      <div className="shell article-shell">
+    <main className="flex flex-col gap-5">
+      <section className="rounded-panel bg-white p-8 sm:p-11">
+        <h1 className="text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">{item.title}</h1>
+        {item.excerpt && <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{item.excerpt}</p>}
+      </section>
+      <section className="rounded-panel bg-white p-8 sm:p-11">
         <article className="article"><LegacyContent html={item.body_html || "<p>This article is being normalized from the legacy archive.</p>"} /></article>
-      </div>
+      </section>
     </main>
   );
 }
