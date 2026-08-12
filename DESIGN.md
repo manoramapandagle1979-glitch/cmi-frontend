@@ -2,28 +2,54 @@
 
 ## Direction
 
-A confident, data-forward system built on one vivid blue, one soft sky, and generous white panels floating on a cool grey desk. Panels carry the structure — content sits in rounded cards rather than full-bleed sections with rule lines. Built for research reports, dashboards, and marketing pages alike.
+A confident, data-forward system built on deep navy, a cyan–purple accent gradient, and generous white sections. Structure comes from **full-bleed horizontal bands** — each section paints its own background edge to edge and centres its content in a 1240px `.shell`. Built for research reports, dashboards, and marketing pages alike.
+
+The visual language follows the client-approved reference (dataintelo.com): dark navy hero with radial glow, gradient display headings, and gradient-filled primary buttons.
 
 ## Color
 
-Primary `#1541e3` (buttons, links, KPI numbers) · primary pressed `#0e2fa8` (hover/active) · primary raised `#2c55eb` (cards inside primary panels) · ink `#0a1633` (headings, footer) · sky `#bfdcf7` (data surfaces, illustration) · sky deep `#6e97f2` · on-primary text `#c9d8ff` · on-primary muted `#a9c0ff` · surface `#f4f7fe` with line `#e3e9f7` (chips, inner cards) · surface soft `#f9fbff` · muted `#5c6b8a` (body) / `#8a97b2` (meta) · desk background `#edf1f9` · footer `#0a1633` with line `#1e2c50`, muted `#93a2c4`, dim `#6e7ea3` · mint `#7cffb2` (live/status accents).
+Structural: primary `#0077b6` (links, solid actions) · primary pressed `#005f92` · primary raised `#1e4875` · navy `#004691` · navy deep `#002143` (footer, hero base) · ink `#191f33` (body text, headings).
+
+Accent pair — the gradient endpoints: cyan `#00b4db` · cyan bright `#00d5ff` · cyan soft `#99e1ef` (eyebrows on dark) · purple `#8a2be2` · purple light `#c9a2ff` · gold `#f1c40f` (ratings only).
+
+Neutrals: surface `#f8f8f8` (page ground) · sky `#e8f4fa` (alternating band) · line `#e4e8ef` · muted `#636a80` (body) / `#767e94` (meta) · on-primary `#cfe4f5` / on-primary muted `#9dbfdd` (text on dark) · footer line `#1b4a7a`, muted `#b9d2e6`, dim `#7fa3c2` · mint `#7cffb2` (live status).
+
+## Gradients
+
+Five utilities in `globals.css`. Endpoints are literals there because Tailwind cannot interpolate a token into a gradient stop.
+
+- `.grad-cta` — `#00b4db → #8a2be2`. Primary buttons only.
+- `.grad-text` / `.grad-text-dark` — display headings. `#00b4db → #8a2be2` on light, `#c9a2ff → #00d5ff` on dark.
+- `.grad-border` / `.grad-border-dark` — outline buttons: solid fill plus gradient stroke via double `background-image` and `background-clip: padding-box, border-box`.
+- `.grad-hero` — navy base with two radial glows. Hero and dark bands.
+- `.grad-footer` — `#004691 → #002143`.
+
+**Gradient text is for display headings only.** Every gradient-text rule sets a solid `color` first so the text survives without `background-clip: text`. Body copy, links, labels, and any text that must meet WCAG AA stay solid.
 
 ## Typography
 
-Outfit for display headings and numbers (weights 600–700). Plus Jakarta Sans for body copy and UI labels (weights 400–600). Body text is 14px to 16px.
+Poppins throughout (weights 400–800), for both display and body. Display headings use 700–800 with tight tracking; body text is 14px to 16px.
 
 ## Shape and Spacing
 
-Radius scale: 24px page panels, 18px cards and header, 14px inner tiles, full/999px for buttons, chips, and nav. Spacing scale: 4 · 8 · 12 · 18 · 26 · 44 — panels use ~44px padding, cards ~26px, tiles 16–18px, and 20px between stacked panels.
+Radius scale: 24px panels, 18px cards, 14px inner tiles, full/999px for buttons, chips, and nav. Sections use `py-16 sm:py-20`; cards pad 24–28px.
 
-## Layout: panels on a desk
+## Layout: full-bleed bands
 
-Every page is a single column of rounded 24px panels on the `#edf1f9` desk background, capped at 1240px wide, with 20px gaps between panels — header and footer are panels in the same stack. Panels alternate primary-blue and white; no more than two blue panels in a row, and ink is reserved for the footer. This applies site-wide, including long-form report and article pages, not just marketing pages.
+The root layout applies no width constraint. Each home/marketing section owns a full-width background (`bg-white`, `bg-sky`, `.grad-hero`) and centres content in `.shell` (max 1240px). Bands alternate white and sky; navy is reserved for hero, dark feature bands, and the footer.
+
+Inner pages (reports, blog, search, static, contact) keep the older **panels-on-a-desk** treatment: `.page-shell` gives them the 1240px column and rounded white panels read against the `#f8f8f8` body ground.
+
+The site header is `position: fixed` so it can overlay the dark hero transparently and switch to solid white on scroll. Content clears it with top padding (`.page-shell` uses `pt-24`), not by reserving flow space.
 
 ## Components
 
-Primary actions are full pill buttons on primary blue with white text. Secondary actions are white pills with a hairline border. Numbers lead: market sizes, CAGR, and KPIs are set in Outfit 700 and get the primary blue. Category/tab groups are pill segmented controls on a surface background. Report cards are the primary content unit — bordered rounded-card tiles with a category/code row, title, badge row (CAGR, forecast window, region), and a footer row with price/date and a text link. Listings that aren't card grids (search results, blog rows) use a ruled row-card pattern instead. Data surfaces (charts, stat grids) sit on white inside a sky or surface panel — never directly on the desk grey.
+Primary actions are full pill buttons using `.grad-cta`. Secondary actions use `.grad-border` (light) or `.grad-border-dark` (on navy). Numbers lead: market sizes, CAGR, and KPIs are set in Poppins 700–800. Category/tab groups are pill segmented controls. Report cards remain the primary content unit. Data surfaces sit on white inside a sky band — never directly on the body grey.
 
 ## Motion
 
-Use ~150–220ms ease-out transitions for hover/state feedback (color, background, translate). Respect `prefers-reduced-motion`.
+~150–220ms ease-out transitions for hover/state feedback. The client marquee and stat count-ups both check `prefers-reduced-motion` and degrade to a static, scrollable, final-value state.
+
+## Known asset gaps
+
+`public/cmi-logo.png` is an 8-bit palette PNG with **no alpha channel**, so it carries an opaque white background and cannot be knocked out for the dark header — it currently sits on a white chip there. A transparent or reversed logo would remove that workaround. The logo's orange accent also sits outside this palette.

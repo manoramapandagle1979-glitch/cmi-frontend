@@ -6,7 +6,7 @@ const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8081/api/v1";
 const fieldClass = "flex flex-col gap-1.5 text-sm font-semibold text-ink";
 const controlClass = "min-h-[48px] w-full rounded-tile border border-line bg-white px-4 text-sm font-normal text-ink placeholder:text-muted-light focus-visible:outline-primary";
 
-export function LegacyEnquiryForm() {
+export function LegacyEnquiryForm({ kind = "contact", defaultMessage = "" }: { kind?: string; defaultMessage?: string }) {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [message, setMessage] = useState("");
 
@@ -20,7 +20,7 @@ export function LegacyEnquiryForm() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        kind: "contact",
+        kind,
         name: form.get("name"),
         work_email: form.get("email"),
         company: form.get("company"),
@@ -58,7 +58,7 @@ export function LegacyEnquiryForm() {
             <label className={fieldClass}>Company<input className={controlClass} name="company" autoComplete="organization" required /></label>
             <label className={fieldClass}>Phone<input className={controlClass} name="phone" type="tel" autoComplete="tel" /></label>
             <label className={fieldClass}>Country<input className={controlClass} name="country" autoComplete="country-name" required /></label>
-            <label className={`${fieldClass} sm:col-span-2`}>How can we help?<textarea className={`${controlClass} min-h-[100px] resize-y py-3`} name="message" rows={4} /></label>
+            <label className={`${fieldClass} sm:col-span-2`}>How can we help?<textarea className={`${controlClass} min-h-[100px] resize-y py-3`} name="message" rows={4} defaultValue={defaultMessage} /></label>
           </div>
           <label className="flex items-start gap-2 text-sm font-normal text-ink">
             <input className="mt-0.5" name="consent" type="checkbox" required /> I agree to be contacted about this request.
