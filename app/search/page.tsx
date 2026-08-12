@@ -15,7 +15,7 @@ export default async function Search({
   const result = await searchContent(q, type);
 
   return (
-    <main className="flex flex-col gap-5">
+    <main id="main" className="page-shell pb-5">
       <section className="rounded-panel bg-white p-8 sm:p-11">
         <h1 className="text-balance font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">Search market intelligence</h1>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">Find reports, analyst insights, and company announcements across the migrated CMI library.</p>

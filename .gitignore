@@ -5,3 +5,6 @@ out/
 .env.local
 *.log
 *.tsbuildinfo
+
+# Windows/Git-Bash crash dumps
+*.stackdump

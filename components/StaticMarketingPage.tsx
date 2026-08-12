@@ -4,7 +4,7 @@ import type { StaticPage } from "@/lib/static-pages";
 
 export function StaticMarketingPage({ page }: { page: StaticPage }) {
   return (
-    <main className="flex flex-col gap-5">
+    <main id="main" className="page-shell pb-5">
       <section className="grid gap-8 rounded-panel bg-primary p-8 sm:p-11 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,.7fr)] lg:items-end">
         <h1 className="text-balance font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">{page.title}</h1>
         <div>

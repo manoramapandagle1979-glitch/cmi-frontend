@@ -42,7 +42,7 @@ export async function ListingPage({ resource, basePath, title, description, sear
   const preserved = { q: q || undefined, category: category || undefined, sort: sort !== "newest" ? sort : undefined };
 
   return (
-    <main className="flex flex-col gap-5">
+    <main id="main" className="page-shell pb-5">
       <section className="rounded-panel bg-white p-8 sm:p-11">
         <h1 className="text-balance font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{description}</p>

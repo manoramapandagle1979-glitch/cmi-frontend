@@ -55,7 +55,7 @@ export default async function Page({ params }: PageProps) {
   ].filter(entry => entry.value) as { label: string; value: string }[];
 
   return (
-    <main className="flex flex-col gap-5">
+    <main id="main" className="page-shell pb-5">
       <section className="rounded-panel bg-white p-8 sm:p-11">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
           <Link className="hover:text-primary" href="/">Home</Link><span aria-hidden="true">/</span>

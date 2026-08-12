@@ -1,27 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), Arial, sans-serif;
+  --font-display: var(--font-poppins), Arial, sans-serif;
 
-  --color-primary: #1541e3;
-  --color-primary-pressed: #0e2fa8;
-  --color-primary-raised: #2c55eb;
-  --color-ink: #0a1633;
-  --color-sky: #bfdcf7;
+  /* Structural blues — navigation, primary actions, headings */
+  --color-primary: #0077b6;
+  --color-primary-pressed: #005f92;
+  --color-primary-raised: #1e4875;
+  --color-navy: #004691;
+  --color-navy-deep: #002143;
+  --color-ink: #191f33;
+
+  /* Accent pair — the gradient endpoints */
+  --color-cyan: #00b4db;
+  --color-cyan-bright: #00d5ff;
+  --color-cyan-soft: #99e1ef;
+  --color-purple: #8a2be2;
+  --color-purple-light: #c9a2ff;
+  --color-gold: #f1c40f;
+
+  /* Text on dark surfaces */
+  --color-on-primary: #cfe4f5;
+  --color-on-primary-muted: #9dbfdd;
+
+  /* Neutrals */
+  --color-surface: #f8f8f8;
+  --color-surface-soft: #fdfdfd;
+  --color-sky: #e8f4fa;
   --color-sky-deep: #6e97f2;
-  --color-on-primary: #c9d8ff;
-  --color-on-primary-muted: #a9c0ff;
-  --color-surface: #f4f7fe;
-  --color-surface-soft: #f9fbff;
-  --color-line: #e3e9f7;
-  --color-muted: #5c6b8a;
-  --color-muted-light: #8a97b2;
-  --color-desk: #edf1f9;
-  --color-footer: #0a1633;
-  --color-footer-line: #1e2c50;
-  --color-footer-muted: #93a2c4;
-  --color-footer-dim: #6e7ea3;
+  --color-line: #e4e8ef;
+  --color-muted: #636a80;
+  --color-muted-light: #767e94;
+  --color-desk: #f8f8f8;
+  --color-footer: #002143;
+  --color-footer-line: #1b4a7a;
+  --color-footer-muted: #b9d2e6;
+  --color-footer-dim: #7fa3c2;
   --color-mint: #7cffb2;
 
   --radius-panel: 24px;
@@ -32,6 +47,7 @@
 @layer base {
   html {
     overflow-anchor: none;
+    scroll-behavior: smooth;
   }
   body {
     font-size: 14px;
@@ -63,10 +79,14 @@
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     * {
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
     }
   }
 }
@@ -75,11 +95,98 @@
   .shell {
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6;
   }
+  /* Container for pages that are not the full-bleed home page.
+     Top padding clears the fixed site header. */
+  .page-shell {
+    @apply mx-auto flex w-full max-w-[1240px] flex-col gap-5 px-5 pt-24 sm:px-6;
+  }
   .desk {
     @apply bg-desk px-5 pt-5 pb-0 sm:px-6;
   }
   .panel {
     @apply rounded-panel bg-white;
+  }
+
+  /* ---------------------------------------------------------------
+     Gradient system.
+     Endpoints are fixed brand values, so they live here as literals
+     rather than tokens — Tailwind can't interpolate a token into a
+     gradient stop without a utility per stop.
+     Every gradient-text rule sets a solid `color` first so the text
+     stays readable if background-clip:text is unsupported.
+     --------------------------------------------------------------- */
+  .grad-cta {
+    background-image: linear-gradient(to right, #00b4db, #8a2be2);
+    @apply text-white;
+  }
+  .grad-cta:hover {
+    background-image: linear-gradient(to right, #0fabc9, #7a1fd0);
+  }
+
+  /* Display headings on light surfaces. */
+  .grad-text {
+    color: #0077b6;
+    background-image: linear-gradient(to right, #00b4db, #8a2be2);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  /* Display headings on the dark hero. */
+  .grad-text-dark {
+    color: #00d5ff;
+    background-image: linear-gradient(to right, #c9a2ff, #00d5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  @supports (-webkit-background-clip: text) or (background-clip: text) {
+    .grad-text,
+    .grad-text-dark {
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+
+  /* Outline button: white fill, gradient stroke. */
+  .grad-border {
+    background-image: linear-gradient(#fff, #fff), linear-gradient(to right, #21b3cf, #9059db);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border: 2px solid transparent;
+    @apply text-ink;
+  }
+  /* Same trick over the dark hero, where the inner fill must stay navy. */
+  .grad-border-dark {
+    background-image: linear-gradient(#062a4d, #062a4d), linear-gradient(to right, #21b3cf, #9059db);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border: 2px solid transparent;
+    @apply text-white;
+  }
+
+  .grad-hero {
+    background-color: #062a4d;
+    background-image:
+      radial-gradient(100% 100% at 33% 15%, rgba(15, 171, 201, 0.55) 0, transparent 70%),
+      radial-gradient(100% 100% at 65% 81%, rgba(133, 65, 226, 0.5) 0, transparent 70%);
+  }
+  .grad-footer {
+    background-image: linear-gradient(to right, #004691, #002143);
+  }
+
+  /* Client logo marquee. Duplicated track scrolls exactly one copy width. */
+  .marquee {
+    @apply flex w-max animate-[marquee_38s_linear_infinite] items-center;
+  }
+  .marquee-viewport:hover .marquee,
+  .marquee-viewport:focus-within .marquee {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      animation: none;
+    }
+    .marquee-viewport {
+      overflow-x: auto;
+    }
   }
 
   /* Prose styles for report/blog body_html, which arrives as raw markup and can't carry React classNames. */
@@ -135,5 +242,14 @@
   }
   .legacy-chart-image img {
     @apply rounded-tile border border-line;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }

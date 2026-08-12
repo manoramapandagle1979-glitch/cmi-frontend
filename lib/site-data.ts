@@ -2,7 +2,53 @@ export const contact = {
   email: "support@custommarketinsights.com",
   phoneDisplay: "+1 737 734 2707",
   phoneHref: "+17377342707",
+  // TODO(client): confirm the registered office address shown in the footer.
+  address: ["Custom Market Insights", "1968 S. Coast Hwy #3556", "Laguna Beach, CA 92651, United States"],
+  linkedin: "https://www.linkedin.com/company/custom-market-insights/",
 };
+
+/**
+ * The seven "Solutions" entries from the client's Home Page Workflow brief.
+ * Each slug is a single path segment so the existing [...legacy] catch-all
+ * resolves it straight out of lib/static-pages.ts — no new route files.
+ */
+export const solutionLinks = [
+  {
+    href: "/strategic-advisory",
+    label: "Strategic Advisory & Retainers",
+    detail: "Recurring growth support and continuous analyst access",
+  },
+  {
+    href: "/mergers-acquisitions",
+    label: "Mergers & Acquisitions",
+    detail: "Commercial due diligence for PE/VC firms and corporate M&A teams",
+  },
+  {
+    href: "/market-entry-gtm",
+    label: "Market Entry & GTM Expansion",
+    detail: "Feasibility assessment and regional go-to-market strategy",
+  },
+  {
+    href: "/competitor-intelligence",
+    label: "Competitor Intelligence & Dashboards",
+    detail: "Dynamic tracking with Power BI and Tableau integration",
+  },
+  {
+    href: "/primary-research-surveys",
+    label: "Primary Research & B2B Expert Surveys",
+    detail: "Qualitative KOL interviews and structured buyer surveys",
+  },
+  {
+    href: "/financial-research-support",
+    label: "Financial Research Support Services",
+    detail: "Modelling, benchmarking and investor-grade research support",
+  },
+  {
+    href: "/our-team",
+    label: "Meet the Analysts",
+    detail: "The research team behind every CMI study",
+  },
+];
 
 export const industries = [
   { name: "Aerospace & Defense", slug: "aerospace-defense", detail: "Aircraft, defense systems, space and security" },

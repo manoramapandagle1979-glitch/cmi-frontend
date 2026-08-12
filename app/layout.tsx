@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ChatWidget } from "@/components/ChatWidget";
 
-const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-outfit" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-jakarta" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins" });
 
 export const metadata: Metadata = {
   title: { default: "Custom Market Insights", template: "%s | Custom Market Insights" },
@@ -14,13 +14,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${jakarta.variable}`}>
-      <body className="bg-desk font-sans text-ink antialiased">
-        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-5 px-5 pt-5 sm:px-6">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </div>
+    <html lang="en" className={poppins.variable}>
+      {/* Grey ground so the white panels on inner pages still read as panels.
+          Home-page sections paint their own full-bleed backgrounds over it. */}
+      <body className="bg-surface font-sans text-ink antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-tile focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+        <ChatWidget />
       </body>
     </html>
   );
